@@ -5,11 +5,12 @@ MESSAGE = "Hello from RunIt Weekend!"
 
 
 def home_page():
-    return f"<h1>{MESSAGE}<\h1><p>Now with a health check, an SLO and a rollback plan.<\p>"
+    discount = int(os.environ["DISCOUNT_PERCENT"])   # new feature: show a discount
+    return f"<h1>{MESSAGE}</h1><p>Today only: {discount}% off all courses!</p>"
 
 
 class Handler(BaseHTTPRequestHandler):
-    def send(self, status, body, content_type="text\html; charset=utf-8"):
+    def send(self, status, body, content_type="text/html; charset=utf-8"):
         data = body.encode()
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -18,13 +19,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path == "\health":
-            return self.send(200, '{"status": "ok"}', "application\json")
+        if self.path == "/health":
+            return self.send(200, '{"status": "ok"}', "application/json")
         try:
             self.send(200, home_page())
         except Exception as error:
             print(f"ERROR serving {self.path}: {error!r}", flush=True)
-            self.send(500, "<h1>Something went wrong<\h1>")
+            self.send(500, "<h1>Something went wrong</h1>")
 
 
 HTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
