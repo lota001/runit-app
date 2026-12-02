@@ -396,4 +396,9 @@ Restore service fast, write it up, claim your credential.
 
     date -u +"service restored %H:%M:%S UTC"
 
+## Summary
+
+The project demonstrates a complete workflow for creating, structuring, validating, and version-controlling a Kubernetes YAML manifest.
+
+Starting with a minimal configuration, the manifest is progressively built into a Pod definition containing metadata and a container specification. The completed configuration is then committed to Git and pushed to GitHub, providing a structured, traceable, and maintainable representation of the Kubernetes infrastructure configuration.
 
